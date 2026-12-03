@@ -8,6 +8,7 @@ Source/PolyAnalogCore.cpp \
 Source/PolyAnalogDSP.cpp \
 Source/PolySynth.cpp \
 Source/SynthVoice.cpp \
+Source/VoiceFilter.cpp \
 Source/SynthOsc.cpp \
 Source/Lfo.cpp \
 DaisyYMNK/Base/DaisyBase.cpp \

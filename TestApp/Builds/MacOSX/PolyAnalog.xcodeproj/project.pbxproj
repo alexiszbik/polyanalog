@@ -90,6 +90,7 @@
 		D9BE642EF69D97E694A09D2E /* include_juce_events.mm */ = {isa = PBXBuildFile; fileRef = AC99F9E6AFB743285DE67F41; };
 		DA561FAFC0A9D77A2B7D0669 /* WebKit.framework */ = {isa = PBXBuildFile; fileRef = D78DDAD64306FC5FAF1F52C4; };
 		E1DC0B41F7213971C6184BF3 /* SynthVoice.cpp */ = {isa = PBXBuildFile; fileRef = 17FA8F83A82ED6F2FABF6723; };
+		F2CP1B41F7213971C6184BF30 /* VoiceFilter.cpp */ = {isa = PBXBuildFile; fileRef = F2CP183A82ED6F2FABF67230; };
 		E6DB15A5A227C8C757F9DF3E /* zoscillator.cpp */ = {isa = PBXBuildFile; fileRef = 66F73E8DD306EFE6EBFDC285; };
 		EADBDDCE0EEA000C70318C5C /* Accelerate.framework */ = {isa = PBXBuildFile; fileRef = B45AFD728180501E13FF6468; };
 		EFA4BB2A2AF558D5E52CC5D9 /* include_juce_graphics_Sheenbidi.c */ = {isa = PBXBuildFile; fileRef = CA4AE92925BE8D7788EFB164; };
@@ -119,6 +120,8 @@
 		16FA6E44A7CEEA4D79631CD1 /* analogsnaredrum.cpp */ /* analogsnaredrum.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = analogsnaredrum.cpp; path = ../../../DaisySP/Source/Drums/analogsnaredrum.cpp; sourceTree = SOURCE_ROOT; };
 		174B7BB19CBC549BFE36401F /* MetalKit.framework */ /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
 		17FA8F83A82ED6F2FABF6723 /* SynthVoice.cpp */ /* SynthVoice.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = SynthVoice.cpp; path = ../../../Source/SynthVoice.cpp; sourceTree = SOURCE_ROOT; };
+		F2HP183A82ED6F2FABF672401 /* VoiceFilter.h */ /* VoiceFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = VoiceFilter.h; path = ../../../Source/VoiceFilter.h; sourceTree = SOURCE_ROOT; };
+		F2CP183A82ED6F2FABF67230 /* VoiceFilter.cpp */ /* VoiceFilter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = VoiceFilter.cpp; path = ../../../Source/VoiceFilter.cpp; sourceTree = SOURCE_ROOT; };
 		1C4BDAE804CEBCCD34E3C6A6 /* Cocoa.framework */ /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		1CBA4BBBEF8BF438CF03A2FF /* adenv.h */ /* adenv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = adenv.h; path = ../../../DaisySP/Source/Control/adenv.h; sourceTree = SOURCE_ROOT; };
 		1D5BFA4912C6F517EA521151 /* MainComponent.cpp */ /* MainComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = MainComponent.cpp; path = ../../Source/MainComponent.cpp; sourceTree = SOURCE_ROOT; };
@@ -445,6 +448,8 @@
 				8B5143DA92B88BA1DE9D0330,
 				17FA8F83A82ED6F2FABF6723,
 				CB89EAEA0EA61B022262BC12,
+				F2CP183A82ED6F2FABF67230,
+				F2HP183A82ED6F2FABF672401,
 			);
 			name = Source;
 			sourceTree = "<group>";
@@ -856,6 +861,7 @@
 				2D7615FFFA67147253A09180,
 				86FA36A92B34243333DDE273,
 				E1DC0B41F7213971C6184BF3,
+				F2CP1B41F7213971C6184BF30,
 				5B26E3BCBA45C44D0FF554BA,
 				31557FC1F63881C8C0102AB2,
 				B71379487289ABDBDCA5458A,

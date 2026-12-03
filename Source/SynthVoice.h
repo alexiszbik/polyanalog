@@ -13,6 +13,7 @@
 #include "DaisyYMNK/DSP/DSP.h"
 #include "DaisyYMNK/Common/Common.h"
 #include "SynthOsc.h"
+#include "VoiceFilter.h"
 
 using namespace ydaisy;
 using namespace std;
@@ -84,21 +85,14 @@ private:
     float pw = 0.5;
     float mix = 0.5;
     
-    float filterMidiFreq = 800;
-    float filterRes = 0.5;
-    float filterEnv = 0.25;
-
     SmoothValue pitch;
     bool gate = false;
     
     static const uint8_t oscCount = 2;
     
     float noiseMix = 0;
-    OnePoleSmoother filterFreqSmoother;
-    
+
     SynthEnv adsr;
     SynthOsc oscs[oscCount];
-    BiquadFilter filter;
-
-    int updateFilterCounter = 0;
+    VoiceFilter voiceFilter;
 };

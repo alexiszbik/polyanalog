@@ -25,9 +25,7 @@ void SynthVoice::init(double sampleRate) {
     while(k--) {
         oscs[k].init(sampleRate);
     }
-    filter.Init(sampleRate);
-    
-    filterFreqSmoother.Init(20, sampleRate);
+    voiceFilter.init(sampleRate);
 }
 
 void SynthVoice::setGlobalOctave(int octaveOffset) {
@@ -102,17 +100,15 @@ void SynthVoice::setNoiseMix(float mix) {
 }
 
 void SynthVoice::setFilterMidiFreq(float freq) {
-    this->filterMidiFreq = freq;
+    voiceFilter.setCutoffMidi(freq);
 }
 
 void SynthVoice::setFilterRes(float res) {
-    
-    
-    this->filterRes = res;
+    voiceFilter.setResonance(res);
 }
 
 void SynthVoice::setFilterEnv(float env) {
-    this->filterEnv = env;
+    voiceFilter.setEnvelopeAmount(env);
 }
 
 void SynthVoice::prepare() {
@@ -132,19 +128,8 @@ float SynthVoice::process(float whiteNoiseIn, float filterMod) {
     float oscMix = ydaisy::sqrtDryWet(oscs[0].process(), oscs[1].process(), mix);
     float outMix = ydaisy::sqrtDryWet(whiteNoiseIn, oscMix, noiseMix);
     
-    float smoothMod = filterFreqSmoother.Process(filterMod);
-    
-    if (updateFilterCounter == 0) {
-        float midiFreq = filterMidiFreq + envOut*90.f*filterEnv + smoothMod;
-        if (midiFreq > 132.f) midiFreq = 132.f;
-        
-        float fFreq = fast_mtof(midiFreq);
-        filter.SetLowpass(fFreq, filterRes);
-    }
-    updateFilterCounter++;
-    if (updateFilterCounter > 4) updateFilterCounter = 0;
-
-    float outVoice = filter.Process(outMix) * envOut * envOut;
+    float filtered = voiceFilter.process(outMix, filterMod, envOut);
+    float outVoice = filtered * envOut * envOut;
 
     return outVoice;
 }
