@@ -37,9 +37,9 @@ private:
     static constexpr float kMaxMidiNote = 132.f;
     static constexpr float kEnvPitchMod = 90.f;
     static constexpr float kKeyboardCenterNote = 48.f;
-    static constexpr float kMaxK = 4.3f;
-    static constexpr float kSaturationLevel = 2.1f;
-    static constexpr float kBassCompensation = 0.5f;
+    static constexpr float kMaxK = 5.3f;
+    static constexpr float kSaturationLevel = 2.4f;
+    static constexpr float kBassCompensation = 0.75f;
 
     float sampleRate = 48000.f;
     float cutoffHz = 1000.f;
