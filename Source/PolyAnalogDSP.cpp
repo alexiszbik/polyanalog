@@ -52,7 +52,8 @@ PolyAnalogDSP::PolyAnalogDSP()
     {LfoRateB,          "LfoRateB"},
     {LfoAmountB,        "LfoAmountB"},
     
-    {GlobalOctave,        "GlobalOctave"}
+    {GlobalOctave,        "GlobalOctave"},
+    {Keyboard,            "Keyboard"}
     
 }){
 #if defined _SIMULATOR_
@@ -83,6 +84,7 @@ void PolyAnalogDSP::init(int channelCount, double sampleRate) {
     setParameterValue(LfoDestinationB, 0.75f);
 
     setParameterValue(GlobalOctave, 0.5);
+    setParameterValue(Keyboard, 0.f);
 }
 
 void PolyAnalogDSP::processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) {
@@ -150,19 +152,23 @@ void PolyAnalogDSP::toggleLfoDestination(int lfoIndex) {
 }
 
 void PolyAnalogDSP::toggleGlobalOctave() {
-    
     auto octaveParam = getParameter(GlobalOctave);
     float fValue = octaveParam->getValue();
     int iValue = valueMap(fValue, -2, 2);
     iValue = iValue + 1;
     if (iValue > 2) iValue = -2;
     if (iValue < -2) iValue = 2;
-    
+
     setParameterValue(GlobalOctave, (iValue + 2) * 0.25f);
-    /*
-    globalOctaveValue.increment();
-    synth.setGlobalOctave(globalOctaveValue.get());
-    setParameterValue(parameterEnum, iValue * 0.5f);*/
+}
+
+void PolyAnalogDSP::toggleKeyboard() {
+    constexpr int kSteps = 4;
+    auto keyboardParam = getParameter(Keyboard);
+    const float fValue = keyboardParam->getValue();
+    int step = static_cast<int>(fValue * static_cast<float>(kSteps) + 0.5f);
+    step = (step + 1) % (kSteps + 1);
+    setParameterValue(Keyboard, static_cast<float>(step) / static_cast<float>(kSteps));
 }
 
 void PolyAnalogDSP::updateParameter(int index, float value) {
@@ -210,6 +216,9 @@ void PolyAnalogDSP::updateParameter(int index, float value) {
         case GlobalOctave:
             synth.setGlobalOctave(valueMap(value, -2, 2));
             break;
+        case Keyboard:
+            synth.setFilterKeyboard(value);
+            break;
 
         default:
             break;
@@ -230,6 +239,12 @@ int PolyAnalogDSP::getGlobalOctave() {
     float fValue = octaveParam->getValue();
     int iValue = valueMap(fValue, -2, 2);
     return iValue;
+}
+
+int PolyAnalogDSP::getKeyboardPercent() {
+    auto keyboardParam = getParameter(Keyboard);
+    const float fValue = keyboardParam->getValue();
+    return static_cast<int>(fValue * 100.f + 0.5f);
 }
 
 float PolyAnalogDSP::getLfoBuffer(int lfoIdx, Lfo::LfoDest target, uint8_t frame, float multiplier) {

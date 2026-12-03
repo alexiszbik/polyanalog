@@ -254,6 +254,12 @@ void PolySynth::setFilterEnv(float env) {
     }
 }
 
+void PolySynth::setFilterKeyboard(float amount) {
+    for (auto v : voices) {
+        v->setFilterKeyboard(amount);
+    }
+}
+
 void PolySynth::prepare() {
     for (auto v : voices)
     {

@@ -111,6 +111,10 @@ void SynthVoice::setFilterEnv(float env) {
     voiceFilter.setEnvelopeAmount(env);
 }
 
+void SynthVoice::setFilterKeyboard(float amount) {
+    voiceFilter.setKeyboardAmount(amount);
+}
+
 void SynthVoice::prepare() {
 }
 
@@ -128,7 +132,7 @@ float SynthVoice::process(float whiteNoiseIn, float filterMod) {
     float oscMix = ydaisy::sqrtDryWet(oscs[0].process(), oscs[1].process(), mix);
     float outMix = ydaisy::sqrtDryWet(whiteNoiseIn, oscMix, noiseMix);
     
-    float filtered = voiceFilter.process(outMix, filterMod, envOut);
+    float filtered = voiceFilter.process(outMix, filterMod, envOut, mainPitch);
     float outVoice = filtered * envOut * envOut;
 
     return outVoice;

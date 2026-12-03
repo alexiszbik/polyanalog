@@ -89,6 +89,7 @@ Knobs **1–16** are read through the multiplexer. Knobs **17–19** are wired d
 | 32 | LfoRateB |
 | 33 | LfoAmountB |
 | 34 | GlobalOctave |
+| 35 | Keyboard |
 
 ---
 

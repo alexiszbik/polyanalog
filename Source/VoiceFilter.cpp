@@ -38,6 +38,10 @@ void VoiceFilter::setEnvelopeAmount(float amount) {
     envelopeAmount = amount;
 }
 
+void VoiceFilter::setKeyboardAmount(float amount) {
+    keyboardAmount = amount;
+}
+
 void VoiceFilter::setCutoffHz(float hz) {
     const float clamped = daisysp::fclamp(hz, 20.f, sampleRate * 0.45f);
     if (clamped == cutoffHz) {
@@ -84,9 +88,10 @@ float VoiceFilter::processLadder(float in) {
     return x;
 }
 
-float VoiceFilter::process(float input, float filterMod, float envOut) {
+float VoiceFilter::process(float input, float filterMod, float envOut, float pitchMidi) {
     if (coeffUpdateCounter == 0) {
         float midiFreq = cutoffMidi + envOut * kEnvPitchMod * envelopeAmount + filterMod;
+        midiFreq += (pitchMidi - kKeyboardCenterNote) * keyboardAmount;
         if (midiFreq > kMaxMidiNote) {
             midiFreq = kMaxMidiNote;
         }

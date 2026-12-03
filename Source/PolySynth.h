@@ -61,6 +61,7 @@ public:
     void setFilterMidiFreq(float freq);
     void setFilterRes(float res);
     void setFilterEnv(float env);
+    void setFilterKeyboard(float amount);
     
 private:
     EPolyMode polyMode = Mono;

@@ -59,6 +59,7 @@ public:
         LFO_PARAM(B),
         
         GlobalOctave,
+        Keyboard,
 
         Count
     };
@@ -75,10 +76,12 @@ public:
     const char* getLfoDestName(int lfoIdx);
     const char* getPlayModeName();
     int getGlobalOctave();
+    int getKeyboardPercent();
     
     void togglePlayMode();
     void toggleLfoDestination(int lfoIndex);
     void toggleGlobalOctave();
+    void toggleKeyboard();
     
     void kill();
     

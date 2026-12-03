@@ -186,6 +186,10 @@ void PolyAnalogCore::updateScreen() {
             intToCString2(polySynth.getGlobalOctave(), numCharBuffer);
             line2 = numCharBuffer;
             break;
+        case PolyAnalogDSP::Keyboard:
+            intToCString2(polySynth.getKeyboardPercent(), numCharBuffer);
+            line2 = numCharBuffer;
+            break;
         default:
             break;
     }
@@ -259,7 +263,10 @@ void PolyAnalogCore::updateHIDValue(unsigned int index, float value) {
                     case PolyAnalogDSP::GlobalOctave:
                         polySynth.toggleGlobalOctave();
                         break;
-                        
+                    case PolyAnalogDSP::Keyboard:
+                        polySynth.toggleKeyboard();
+                        break;
+
                     default:
                         break;
                 }

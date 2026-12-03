@@ -21,8 +21,9 @@ public:
     void setCutoffMidi(float midiFreq);
     void setResonance(float res);
     void setEnvelopeAmount(float amount);
+    void setKeyboardAmount(float amount);
 
-    float process(float input, float filterMod, float envOut);
+    float process(float input, float filterMod, float envOut, float pitchMidi);
 
 private:
     void updateLowpass(float midiNote);
@@ -35,6 +36,7 @@ private:
     static constexpr int kCoeffUpdateInterval = 4;
     static constexpr float kMaxMidiNote = 132.f;
     static constexpr float kEnvPitchMod = 90.f;
+    static constexpr float kKeyboardCenterNote = 48.f;
     static constexpr float kMaxK = 4.3f;
     static constexpr float kSaturationLevel = 2.1f;
     static constexpr float kBassCompensation = 0.5f;
@@ -54,6 +56,7 @@ private:
     float cutoffMidi = 800.f;
     float resonance = 0.5f;
     float envelopeAmount = 0.25f;
+    float keyboardAmount = 0.f;
 
     int coeffUpdateCounter = 0;
 };
