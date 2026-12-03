@@ -33,7 +33,7 @@ private:
     float processLadder(float in);
 
     static constexpr int kPoleCount = 4;
-    static constexpr int kCoeffUpdateInterval = 4;
+    static constexpr int kCoeffUpdateInterval = 1;
     static constexpr float kMaxMidiNote = 132.f;
     static constexpr float kEnvPitchMod = 90.f;
     static constexpr float kKeyboardCenterNote = 48.f;

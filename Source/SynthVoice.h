@@ -25,6 +25,8 @@ public:
     void prepare();
     
     void setGlide(float glide);
+    void setAlwaysGlide(bool alwaysGlide);
+    void setEnvRetrigger(bool retrigger);
     
     void setGlobalOctave(int octaveOffset);
     
@@ -61,7 +63,7 @@ public:
     }
     
 private:
-    void setPitch(int pitch);
+    void setPitch(int pitch, bool usePortamento);
     void setGate(bool gate);
     
 public:
@@ -81,6 +83,8 @@ private:
     double sampleRate;
     
     long glideFrameLength = 0;
+    bool alwaysGlide = true;
+    bool envRetrigger = true;
     
     float tune = 0;
     float pw = 0.5;

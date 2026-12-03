@@ -46,6 +46,8 @@ public:
     void setPolyMode(EPolyMode newPolyMode);
     const char* getPolyModeName();
     void setGlide(float glide);
+    void setAlwaysGlide(bool alwaysGlide);
+    void setEnvRetrigger(bool retrigger);
     
     void setPitchLfo(float tune);
     void setFilterLfo(float f);

@@ -21,7 +21,7 @@
 - global High pass
 - Volume 
 - 2 LFOs with destination choice
-- 16 presets save & load, compatible with Program Change  
+- 64 presets save & load, compatible with Program Change  
 - OLED display (SSD1306 128×64)
 - mod wheel for vibration, and pitch-bend with 2 semitones (might be editable in the future)
 
@@ -80,16 +80,21 @@ Knobs **1–16** are read through the multiplexer. Knobs **17–19** are wired d
 | 23 | Decay |
 | 24 | Sustain |
 | 25 | HighPass |
-| 26 | LfoTypeA |
+| 26 | LfoWaveformA |
 | 27 | LfoDestinationA |
 | 28 | LfoRateA |
 | 29 | LfoAmountA |
-| 30 | LfoTypeB |
+| 30 | LfoWaveformB |
 | 31 | LfoDestinationB |
 | 32 | LfoRateB |
 | 33 | LfoAmountB |
 | 34 | GlobalOctave |
 | 35 | Keyboard |
+| 36 | Release |
+| 37 | AlwaysGlide |
+| 38 | LfoRetriggerA |
+| 39 | LfoRetriggerB |
+| 40 | Retrigger |
 
 ---
 

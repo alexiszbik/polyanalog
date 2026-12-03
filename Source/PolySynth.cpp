@@ -193,6 +193,18 @@ void PolySynth::setGlide(float glide) {
     }
 }
 
+void PolySynth::setAlwaysGlide(bool alwaysGlide) {
+    for (auto v : voices) {
+        v->setAlwaysGlide(alwaysGlide);
+    }
+}
+
+void PolySynth::setEnvRetrigger(bool retrigger) {
+    for (auto v : voices) {
+        v->setEnvRetrigger(retrigger);
+    }
+}
+
 void PolySynth::setWaveform(uint8_t oscIndex, float value) {
     for (auto v : voices)
     {

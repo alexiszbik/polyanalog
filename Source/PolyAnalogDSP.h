@@ -62,6 +62,10 @@ public:
         Keyboard,
         
         Release,
+        AlwaysGlide,
+        LfoRetriggerA,
+        LfoRetriggerB,
+        Retrigger,
 
         Count
     };
@@ -76,16 +80,24 @@ public:
     virtual void processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) override;
 
     const char* getLfoDestName(int lfoIdx);
+    const char* getLfoWaveformName(int lfoIdx);
     const char* getPlayModeName();
     int getGlobalOctave();
     int getKeyboardPercent();
     const char* getHighPassName();
+    const char* getAlwaysGlideName();
+    const char* getLfoRetriggerName(int lfoIdx);
+    const char* getRetriggerName();
     
     void togglePlayMode();
     void toggleLfoDestination(int lfoIndex);
+    void toggleLfoWaveform(int lfoIndex);
     void toggleGlobalOctave();
     void toggleKeyboard();
     void toggleHighPass();
+    void toggleAlwaysGlide();
+    void toggleLfoRetrigger(int lfoIndex);
+    void toggleRetrigger();
     
     void kill();
     

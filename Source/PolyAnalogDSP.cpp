@@ -42,12 +42,12 @@ PolyAnalogDSP::PolyAnalogDSP()
     {Sustain,        "Sustain"},
     {HighPass,        "HighPass"},
     
-    {LfoTypeA,          "LfoTypeA"},
+    {LfoTypeA,          "LfoWaveformA"},
     {LfoDestinationA,   "LfoDestinationA"},
     {LfoRateA,          "LfoRateA"},
     {LfoAmountA,        "LfoAmountA"},
     
-    {LfoTypeB,          "LfoTypeB"},
+    {LfoTypeB,          "LfoWaveformB"},
     {LfoDestinationB,   "LfoDestinationB"},
     {LfoRateB,          "LfoRateB"},
     {LfoAmountB,        "LfoAmountB"},
@@ -55,6 +55,10 @@ PolyAnalogDSP::PolyAnalogDSP()
     {GlobalOctave,        "GlobalOctave"},
     {Keyboard,            "Keyboard"},
     {Release,             "Release"},
+    {AlwaysGlide,         "AlwaysGlide"},
+    {LfoRetriggerA,       "LfoRetriggerA"},
+    {LfoRetriggerB,       "LfoRetriggerB"},
+    {Retrigger,           "Retrigger"},
     
 }){
 #if defined _SIMULATOR_
@@ -83,10 +87,16 @@ void PolyAnalogDSP::init(int channelCount, double sampleRate) {
     //It could be nice to initialize every parameters at first launch
     setParameterValue(LfoDestinationA, 0.4f);
     setParameterValue(LfoDestinationB, 0.75f);
+    setParameterValue(LfoTypeA, 0.f);
+    setParameterValue(LfoTypeB, 0.f);
 
     setParameterValue(GlobalOctave, 0.5);
     setParameterValue(Keyboard, 0.f);
     setParameterValue(HighPass, 0.f);
+    setParameterValue(AlwaysGlide, 1.f);
+    setParameterValue(LfoRetriggerA, 0.f);
+    setParameterValue(LfoRetriggerB, 0.f);
+    setParameterValue(Retrigger, 1.f);
 }
 
 void PolyAnalogDSP::processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) {
@@ -94,6 +104,14 @@ void PolyAnalogDSP::processMIDI(MIDIMessageType messageType, int channel, int da
     
     switch (messageType) {
         case MIDIMessageType::kNoteOn : {
+            if (dataB > 0) {
+                if (getValue(LfoRetriggerA) >= 0.5f) {
+                    lfo[0].retrigger();
+                }
+                if (getValue(LfoRetriggerB) >= 0.5f) {
+                    lfo[1].retrigger();
+                }
+            }
             synth.setNote(true, Note(dataA, dataB, timeStamp++));
         }
             break;
@@ -140,6 +158,14 @@ void PolyAnalogDSP::togglePlayMode() {
     int iValue = valueMap(fValue, 0, 2);
     iValue = ((iValue + 1) + 3) % 3;
     setParameterValue(PlayMode, iValue * 0.5f);
+}
+
+void PolyAnalogDSP::toggleLfoWaveform(int lfoIndex) {
+    const auto parameterEnum = lfoIndex == 0 ? LfoTypeA : LfoTypeB;
+    const float fValue = getParameter(parameterEnum)->getValue();
+    int step = valueMap(fValue, 0, static_cast<int>(Lfo::LfoWave_Count) - 1);
+    step = (step + 1) % static_cast<int>(Lfo::LfoWave_Count);
+    setParameterValue(parameterEnum, static_cast<float>(step) / static_cast<float>(Lfo::LfoWave_Count - 1));
 }
 
 void PolyAnalogDSP::toggleLfoDestination(int lfoIndex) {
@@ -216,6 +242,35 @@ const char* PolyAnalogDSP::getHighPassName() {
   return kHighPassLabels[highPassStepFromValue(fValue)];
 }
 
+void PolyAnalogDSP::toggleAlwaysGlide() {
+    const float fValue = getParameter(AlwaysGlide)->getValue();
+    setParameterValue(AlwaysGlide, fValue < 0.5f ? 1.f : 0.f);
+}
+
+const char* PolyAnalogDSP::getAlwaysGlideName() {
+    return getParameter(AlwaysGlide)->getValue() < 0.5f ? "Off" : "On";
+}
+
+void PolyAnalogDSP::toggleLfoRetrigger(int lfoIndex) {
+    const auto parameterEnum = lfoIndex == 0 ? LfoRetriggerA : LfoRetriggerB;
+    const float fValue = getParameter(parameterEnum)->getValue();
+    setParameterValue(parameterEnum, fValue < 0.5f ? 1.f : 0.f);
+}
+
+const char* PolyAnalogDSP::getLfoRetriggerName(int lfoIdx) {
+    const auto parameterEnum = lfoIdx == 0 ? LfoRetriggerA : LfoRetriggerB;
+    return getParameter(parameterEnum)->getValue() < 0.5f ? "Off" : "On";
+}
+
+void PolyAnalogDSP::toggleRetrigger() {
+    const float fValue = getParameter(Retrigger)->getValue();
+    setParameterValue(Retrigger, fValue < 0.5f ? 1.f : 0.f);
+}
+
+const char* PolyAnalogDSP::getRetriggerName() {
+    return getParameter(Retrigger)->getValue() < 0.5f ? "Off" : "On";
+}
+
 void PolyAnalogDSP::updateParameter(int index, float value) {
     auto param = static_cast<Parameters>(index);
     switch (param) {
@@ -252,8 +307,14 @@ void PolyAnalogDSP::updateParameter(int index, float value) {
         case FilterEnv :
             synth.setFilterEnv(value);
             break;
+        case LfoTypeA:
+            lfo[0].setWaveform(value);
+            break;
         case LfoDestinationA:
             lfo[0].setDestinationValue(value);
+            break;
+        case LfoTypeB:
+            lfo[1].setWaveform(value);
             break;
         case LfoDestinationB:
             lfo[1].setDestinationValue(value);
@@ -264,10 +325,20 @@ void PolyAnalogDSP::updateParameter(int index, float value) {
         case Keyboard:
             synth.setFilterKeyboard(value);
             break;
+        case AlwaysGlide:
+            synth.setAlwaysGlide(value >= 0.5f);
+            break;
+        case Retrigger:
+            synth.setEnvRetrigger(value >= 0.5f);
+            break;
 
         default:
             break;
     }
+}
+
+const char* PolyAnalogDSP::getLfoWaveformName(int lfoIdx) {
+    return lfo[lfoIdx].getWaveformName();
 }
 
 const char* PolyAnalogDSP::getLfoDestName(int lfoIdx) {
@@ -309,7 +380,7 @@ void PolyAnalogDSP::process(float** buf, int frameCount) {
     lfo[1].setAmount(getValue(LfoAmountB));
     lfo[1].process(frameCount);
     
-    float decay = valueMapPow3(getValue(Decay), 0.005f, 8.f);
+    float decay = valueMapPow3(getValue(Decay), 0.01f, 8.f);
     float release = valueMapPow3(getValue(Release), 0.005f, 8.f);
     
     synth.setADSR(valueMapPow3(getValue(Attack), 0.002f, 16.f),

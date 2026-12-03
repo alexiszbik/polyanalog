@@ -33,8 +33,20 @@ void SynthVoice::setGlobalOctave(int octaveOffset) {
     oscs[1].setGlobalOctave(octaveOffset);
 }
 
-void SynthVoice::setPitch(int pitch) {
-    this->pitch.setValue((float)pitch);
+void SynthVoice::setAlwaysGlide(bool enabled) {
+    alwaysGlide = enabled;
+}
+
+void SynthVoice::setEnvRetrigger(bool retrigger) {
+    envRetrigger = retrigger;
+}
+
+void SynthVoice::setPitch(int pitch, bool usePortamento) {
+    if (usePortamento) {
+        this->pitch.setValue((float)pitch);
+    } else {
+        this->pitch.setImmediate((float)pitch);
+    }
 }
 
 void SynthVoice::setGate(bool gate) {
@@ -49,8 +61,11 @@ void SynthVoice::setNoteOn(Note note) {
         }
     }
     
-    setPitch(note.pitch);
-    adsr.Retrigger(false);
+    const bool notesOverlap = gate;
+    setPitch(note.pitch, alwaysGlide || notesOverlap);
+    if (!notesOverlap || envRetrigger) {
+        adsr.Retrigger(false);
+    }
     setGate(true);
     noteTimeStamp = note.timeStamp;
 }

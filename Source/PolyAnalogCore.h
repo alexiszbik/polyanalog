@@ -112,14 +112,20 @@ private:
         PolyAnalogDSP::LfoRateA
     };
     
-    static const int intParameterCount = 6;
+    static const int intParameterCount = 12;
     int intParameterMap[intParameterCount] = {
         PolyAnalogDSP::PlayMode,
+        PolyAnalogDSP::LfoTypeA,
+        PolyAnalogDSP::LfoTypeB,
         PolyAnalogDSP::LfoDestinationA,
         PolyAnalogDSP::LfoDestinationB,
+        PolyAnalogDSP::LfoRetriggerA,
+        PolyAnalogDSP::LfoRetriggerB,
         PolyAnalogDSP::GlobalOctave,
         PolyAnalogDSP::Keyboard,
         PolyAnalogDSP::HighPass,
+        PolyAnalogDSP::AlwaysGlide,
+        PolyAnalogDSP::Retrigger,
     };
     
     int currentIntParameterIndex = 0;

@@ -173,11 +173,23 @@ void PolyAnalogCore::updateScreen() {
     const char* line2 = nullptr;
     
     switch (index) {
+        case PolyAnalogDSP::LfoTypeA:
+            line2 = polySynth.getLfoWaveformName(0);
+            break;
+        case PolyAnalogDSP::LfoTypeB:
+            line2 = polySynth.getLfoWaveformName(1);
+            break;
         case PolyAnalogDSP::LfoDestinationA:
             line2 = polySynth.getLfoDestName(0);
             break;
         case PolyAnalogDSP::LfoDestinationB:
             line2 = polySynth.getLfoDestName(1);
+            break;
+        case PolyAnalogDSP::LfoRetriggerA:
+            line2 = polySynth.getLfoRetriggerName(0);
+            break;
+        case PolyAnalogDSP::LfoRetriggerB:
+            line2 = polySynth.getLfoRetriggerName(1);
             break;
         case PolyAnalogDSP::PlayMode:
             line2 = polySynth.getPlayModeName();
@@ -192,6 +204,12 @@ void PolyAnalogCore::updateScreen() {
             break;
         case PolyAnalogDSP::HighPass:
             line2 = polySynth.getHighPassName();
+            break;
+        case PolyAnalogDSP::AlwaysGlide:
+            line2 = polySynth.getAlwaysGlideName();
+            break;
+        case PolyAnalogDSP::Retrigger:
+            line2 = polySynth.getRetriggerName();
             break;
         default:
             break;
@@ -257,11 +275,23 @@ void PolyAnalogCore::updateHIDValue(unsigned int index, float value) {
                     case PolyAnalogDSP::PlayMode:
                         polySynth.togglePlayMode();
                         break;
+                    case PolyAnalogDSP::LfoTypeA:
+                        polySynth.toggleLfoWaveform(0);
+                        break;
+                    case PolyAnalogDSP::LfoTypeB:
+                        polySynth.toggleLfoWaveform(1);
+                        break;
                     case PolyAnalogDSP::LfoDestinationA:
                         polySynth.toggleLfoDestination(0);
                         break;
                     case PolyAnalogDSP::LfoDestinationB:
                         polySynth.toggleLfoDestination(1);
+                        break;
+                    case PolyAnalogDSP::LfoRetriggerA:
+                        polySynth.toggleLfoRetrigger(0);
+                        break;
+                    case PolyAnalogDSP::LfoRetriggerB:
+                        polySynth.toggleLfoRetrigger(1);
                         break;
                     case PolyAnalogDSP::GlobalOctave:
                         polySynth.toggleGlobalOctave();
@@ -271,6 +301,12 @@ void PolyAnalogCore::updateHIDValue(unsigned int index, float value) {
                         break;
                     case PolyAnalogDSP::HighPass:
                         polySynth.toggleHighPass();
+                        break;
+                    case PolyAnalogDSP::AlwaysGlide:
+                        polySynth.toggleAlwaysGlide();
+                        break;
+                    case PolyAnalogDSP::Retrigger:
+                        polySynth.toggleRetrigger();
                         break;
 
                     default:
