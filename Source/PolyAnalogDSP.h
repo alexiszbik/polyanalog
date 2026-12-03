@@ -79,11 +79,13 @@ public:
     const char* getPlayModeName();
     int getGlobalOctave();
     int getKeyboardPercent();
+    const char* getHighPassName();
     
     void togglePlayMode();
     void toggleLfoDestination(int lfoIndex);
     void toggleGlobalOctave();
     void toggleKeyboard();
+    void toggleHighPass();
     
     void kill();
     
@@ -99,6 +101,9 @@ private:
     
     static constexpr uint8_t lfoCount = 2;
     const float multipliers[5] = { 0.001f, 0.01f, 0.1f, 1.f, 10.f };
+
+    void applyHighPassStep(int step);
+    int highPassStepFromValue(float value) const;
     
     Lfo lfo[lfoCount];
     

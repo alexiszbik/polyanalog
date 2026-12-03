@@ -53,7 +53,8 @@ PolyAnalogDSP::PolyAnalogDSP()
     {LfoAmountB,        "LfoAmountB"},
     
     {GlobalOctave,        "GlobalOctave"},
-    {Keyboard,            "Keyboard"}
+    {Keyboard,            "Keyboard"},
+    {Release,             "Release"},
     
 }){
 #if defined _SIMULATOR_
@@ -75,7 +76,7 @@ void PolyAnalogDSP::init(int channelCount, double sampleRate) {
     lfo[1].init(sampleRate);
     
     hpFilter.Init(sampleRate);
-    hpFilter.SetHighpass(10);
+    applyHighPassStep(0);
     
     limiter.Init();
     
@@ -85,6 +86,7 @@ void PolyAnalogDSP::init(int channelCount, double sampleRate) {
 
     setParameterValue(GlobalOctave, 0.5);
     setParameterValue(Keyboard, 0.f);
+    setParameterValue(HighPass, 0.f);
 }
 
 void PolyAnalogDSP::processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) {
@@ -171,6 +173,49 @@ void PolyAnalogDSP::toggleKeyboard() {
     setParameterValue(Keyboard, static_cast<float>(step) / static_cast<float>(kSteps));
 }
 
+namespace {
+constexpr int kHighPassStepCount = 5;
+constexpr int kHighPassMaxStep = kHighPassStepCount - 1;
+constexpr float kHighPassCutoffHz[kHighPassStepCount] = { 20.f, 50.f, 120.f, 400.f, 1000.f };
+constexpr const char* kHighPassLabels[kHighPassStepCount] = {
+    "20 Hz", "50 Hz", "120 Hz", "400 Hz", "1000 Hz"
+};
+} // namespace
+
+int PolyAnalogDSP::highPassStepFromValue(float value) const {
+    int step = static_cast<int>(value * static_cast<float>(kHighPassMaxStep) + 0.5f);
+    if (step < 0) {
+        step = 0;
+    }
+    if (step > kHighPassMaxStep) {
+        step = kHighPassMaxStep;
+    }
+    return step;
+}
+
+void PolyAnalogDSP::applyHighPassStep(int step) {
+    if (step < 0) {
+        step = 0;
+    }
+    if (step > kHighPassMaxStep) {
+        step = kHighPassMaxStep;
+    }
+    hpFilter.SetHighpass(kHighPassCutoffHz[step]);
+}
+
+void PolyAnalogDSP::toggleHighPass() {
+    auto hpParam = getParameter(HighPass);
+    const float fValue = hpParam->getValue();
+    int step = highPassStepFromValue(fValue);
+    step = (step + 1) % kHighPassStepCount;
+    setParameterValue(HighPass, static_cast<float>(step) / static_cast<float>(kHighPassMaxStep));
+}
+
+const char* PolyAnalogDSP::getHighPassName() {
+  const float fValue = getParameter(HighPass)->getValue();
+  return kHighPassLabels[highPassStepFromValue(fValue)];
+}
+
 void PolyAnalogDSP::updateParameter(int index, float value) {
     auto param = static_cast<Parameters>(index);
     switch (param) {
@@ -198,8 +243,8 @@ void PolyAnalogDSP::updateParameter(int index, float value) {
         case FilterCutoff :
             synth.setFilterMidiFreq((value * 120.f) + 15.f);
             break;
-        case HighPass :
-            hpFilter.SetHighpass(fast_mtof((value * 120.f) + 15.f));
+        case HighPass:
+            applyHighPassStep(highPassStepFromValue(value));
             break;
         case FilterRes:
             synth.setFilterRes(value);

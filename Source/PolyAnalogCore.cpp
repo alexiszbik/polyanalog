@@ -190,6 +190,9 @@ void PolyAnalogCore::updateScreen() {
             intToCString2(polySynth.getKeyboardPercent(), numCharBuffer);
             line2 = numCharBuffer;
             break;
+        case PolyAnalogDSP::HighPass:
+            line2 = polySynth.getHighPassName();
+            break;
         default:
             break;
     }
@@ -265,6 +268,9 @@ void PolyAnalogCore::updateHIDValue(unsigned int index, float value) {
                         break;
                     case PolyAnalogDSP::Keyboard:
                         polySynth.toggleKeyboard();
+                        break;
+                    case PolyAnalogDSP::HighPass:
+                        polySynth.toggleHighPass();
                         break;
 
                     default:
