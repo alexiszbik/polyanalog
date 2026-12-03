@@ -265,11 +265,12 @@ void PolyAnalogDSP::process(float** buf, int frameCount) {
     lfo[1].process(frameCount);
     
     float decay = valueMapPow3(getValue(Decay), 0.005f, 8.f);
+    float release = valueMapPow3(getValue(Release), 0.005f, 8.f);
     
     synth.setADSR(valueMapPow3(getValue(Attack), 0.002f, 16.f),
                   decay,
                   valueMap(getValue(Sustain), 0.f, 1.f),
-                  decay);
+                  release);
     
     synth.prepare();
     

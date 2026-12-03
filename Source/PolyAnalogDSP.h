@@ -60,6 +60,8 @@ public:
         
         GlobalOctave,
         Keyboard,
+        
+        Release,
 
         Count
     };
