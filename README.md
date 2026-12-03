@@ -27,6 +27,36 @@
 
 The synth is locked on MIDI Channel 5, this might be editable in the future.
 
+----
+
+## Knob Mapping
+
+Knobs **1–16** are read through the multiplexer. Knobs **17–19** are wired directly to the Daisy Seed ADC.
+
+| Knob | Input | Parameter |
+|-----:|---|---|
+| KNB0 | Mux / ADC 0 | OscMix |
+| KNB1 | Mux / ADC 0| OscWaveformB |
+| KNB2 | Mux / ADC 0| OscWaveformA |
+| KNB3 | Mux / ADC 0| OscOctaveA |
+| KNB4 | Mux / ADC 0| OscTuneB |
+| KNB5 | Mux / ADC 0| OscNoise |
+| KNB6 | Mux / ADC 0| Glide |
+| KNB7 | Mux / ADC 0| HighPass |
+| KNB8 | Mux / ADC 0| FilterEnv |
+| KNB9 | Mux / ADC 0| Decay |
+| KNB10 | Mux / ADC 0| Sustain |
+| KNB11 | Mux / ADC 0| Attack |
+| KNB12 | Mux / ADC 0| LfoAmountB |
+| KNB13 | Mux / ADC 0| LfoRateB |
+| KNB14 | Mux / ADC 0| LfoAmountA |
+| KNB15 | Mux / ADC 0| LfoRateA |
+| KNB16 | ADC 1 | Volume |
+| KNB17 | ADC 2 | Cutoff |
+| KNB18 | ADC 3 | Res |
+
+
+
 ---
 
 ## MIDI CC Mapping
@@ -61,6 +91,7 @@ The synth is locked on MIDI Channel 5, this might be editable in the future.
 | 34 | GlobalOctave |
 
 ---
+
 
 ## Knob Soft Takeover
 

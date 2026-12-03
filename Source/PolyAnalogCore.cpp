@@ -204,6 +204,15 @@ void PolyAnalogCore::processMIDI(MIDIMessageType messageType, int channel, int d
         }
         
         switch (messageType) {
+            case MIDIMessageType::kControlChange : {
+                //This is a hardcore solution cause we should maybe lock only one knob but it seems to no work as expected
+                //Locking all knobs works better for now
+                if (dataA != 0) {
+                    lockAllKnobs();
+                }
+            }
+                break;
+                
             case MIDIMessageType::kProgramChange : {
                 int program = dataA % MAX_PRESETS;
                 if (currentPreset.get() != program || noPresetLoadedYet) {
