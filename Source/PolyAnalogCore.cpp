@@ -30,7 +30,7 @@ PolyAnalogDSP::Parameters PolyAnalogCore::dspParamForKnobIndex(unsigned int inde
 }
 
 PolyAnalogCore::PolyAnalogCore()
-: ModuleCore(&polySynth,
+: SyncedModuleCore(&polySynth,
              {
     {MuxKnob_1,        kKnob,   HIDPin(0, 0),  "MuxKnob_1"},
     {MuxKnob_2,        kKnob,   HIDPin(0, 1),  "MuxKnob_2"},
@@ -191,6 +191,12 @@ void PolyAnalogCore::updateScreen() {
         case PolyAnalogDSP::LfoRetriggerB:
             line2 = polySynth.getLfoRetriggerName(1);
             break;
+        case PolyAnalogDSP::LfoSyncA:
+            line2 = polySynth.getLfoSyncName(0);
+            break;
+        case PolyAnalogDSP::LfoSyncB:
+            line2 = polySynth.getLfoSyncName(1);
+            break;
         case PolyAnalogDSP::PlayMode:
             line2 = polySynth.getPlayModeName();
             break;
@@ -220,7 +226,7 @@ void PolyAnalogCore::updateScreen() {
 }
 
 void PolyAnalogCore::processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) {
-    ModuleCore::processMIDI(messageType, channel, dataA, dataB);
+    SyncedModuleCore::processMIDI(messageType, channel, dataA, dataB);
     if (midiChannel == -1 || midiChannel == channel) { // Maybe do something better
         if (messageType == kNoteOn) {
             setHIDValue(MidiLed, 1);
@@ -292,6 +298,12 @@ void PolyAnalogCore::updateHIDValue(unsigned int index, float value) {
                         break;
                     case PolyAnalogDSP::LfoRetriggerB:
                         polySynth.toggleLfoRetrigger(1);
+                        break;
+                    case PolyAnalogDSP::LfoSyncA:
+                        polySynth.toggleLfoSync(0);
+                        break;
+                    case PolyAnalogDSP::LfoSyncB:
+                        polySynth.toggleLfoSync(1);
                         break;
                     case PolyAnalogDSP::GlobalOctave:
                         polySynth.toggleGlobalOctave();

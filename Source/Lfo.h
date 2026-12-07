@@ -54,6 +54,7 @@ public:
     
     void setAmount(float amount);
     void setRate(float rate);
+    void setRateHz(float hz);
     void setWaveform(float value);
     const char* getWaveformName() const;
     void retrigger();

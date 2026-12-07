@@ -18,7 +18,7 @@
 {LfoAmount##_name,      _label " Lfo Amount"}
 
 PolyAnalogDSP::PolyAnalogDSP()
-: DSPKernel({
+: SyncedDSPKernel({
     {PlayMode,      "Play Mode"},
     {Glide,         "Glide"},
     
@@ -58,9 +58,11 @@ PolyAnalogDSP::PolyAnalogDSP()
     {AlwaysGlide,         "AlwaysGlide"},
     {LfoRetriggerA,       "LfoRetriggerA"},
     {LfoRetriggerB,       "LfoRetriggerB"},
+    {LfoSyncA,            "LfoSyncA"},
+    {LfoSyncB,            "LfoSyncB"},
     {Retrigger,           "Retrigger"},
     
-}){
+}, MIDI_CC_START){
 #if defined _SIMULATOR_
     std::cout << getParameterCount() << " parameters" << std::endl;
     
@@ -96,7 +98,18 @@ void PolyAnalogDSP::init(int channelCount, double sampleRate) {
     setParameterValue(AlwaysGlide, 1.f);
     setParameterValue(LfoRetriggerA, 0.f);
     setParameterValue(LfoRetriggerB, 0.f);
+    setParameterValue(LfoSyncA, 0.f);
+    setParameterValue(LfoSyncB, 0.f);
     setParameterValue(Retrigger, 1.f);
+}
+
+void PolyAnalogDSP::onMidiStart() {
+    if (lfoSyncA) {
+        lfo[0].retrigger();
+    }
+    if (lfoSyncB) {
+        lfo[1].retrigger();
+    }
 }
 
 void PolyAnalogDSP::processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) {
@@ -262,6 +275,17 @@ const char* PolyAnalogDSP::getLfoRetriggerName(int lfoIdx) {
     return getParameter(parameterEnum)->getValue() < 0.5f ? "Off" : "On";
 }
 
+void PolyAnalogDSP::toggleLfoSync(int lfoIndex) {
+    const auto parameterEnum = lfoIndex == 0 ? LfoSyncA : LfoSyncB;
+    const float fValue = getParameter(parameterEnum)->getValue();
+    setParameterValue(parameterEnum, fValue < 0.5f ? 1.f : 0.f);
+}
+
+const char* PolyAnalogDSP::getLfoSyncName(int lfoIdx) {
+    const auto parameterEnum = lfoIdx == 0 ? LfoSyncA : LfoSyncB;
+    return getParameter(parameterEnum)->getValue() < 0.5f ? "Off" : "On";
+}
+
 void PolyAnalogDSP::toggleRetrigger() {
     const float fValue = getParameter(Retrigger)->getValue();
     setParameterValue(Retrigger, fValue < 0.5f ? 1.f : 0.f);
@@ -319,6 +343,22 @@ void PolyAnalogDSP::updateParameter(int index, float value) {
         case LfoDestinationB:
             lfo[1].setDestinationValue(value);
             break;
+        case LfoRateA: {
+            const int syncIdx = valueMapIndex(value, 0, static_cast<int>(syncLfoRatioList.size()) - 1);
+            lfoSyncRatioA = syncLfoRatioList[static_cast<size_t>(syncIdx)];
+            break;
+        }
+        case LfoRateB: {
+            const int syncIdx = valueMapIndex(value, 0, static_cast<int>(syncLfoRatioList.size()) - 1);
+            lfoSyncRatioB = syncLfoRatioList[static_cast<size_t>(syncIdx)];
+            break;
+        }
+        case LfoSyncA:
+            lfoSyncA = value >= 0.5f;
+            break;
+        case LfoSyncB:
+            lfoSyncB = value >= 0.5f;
+            break;
         case GlobalOctave:
             synth.setGlobalOctave(valueMap(value, -2, 2));
             break;
@@ -363,6 +403,13 @@ int PolyAnalogDSP::getKeyboardPercent() {
     return static_cast<int>(fValue * 100.f + 0.5f);
 }
 
+float PolyAnalogDSP::syncedLfoRateHz(double tempo, double periodBars) const {
+    if (periodBars <= 0.0 || tempo <= 0.0) {
+        return 0.02f;
+    }
+    return static_cast<float>(tempo / (periodBars * 240.0));
+}
+
 float PolyAnalogDSP::getLfoBuffer(int lfoIdx, Lfo::LfoDest target, uint8_t frame, float multiplier) {
     return lfo[lfoIdx].getBuffer(target, frame, multiplier);
 }
@@ -371,12 +418,21 @@ void PolyAnalogDSP::process(float** buf, int frameCount) {
     DSPKernel::process(buf, frameCount);
     //TODO : move everything to updateParameter function
     synth.setGlide(getValue(Glide));
-    
-    lfo[0].setRate(getValue(LfoRateA));
+
+    const double tempo = getTempo();
+    if (lfoSyncA) {
+        lfo[0].setRateHz(syncedLfoRateHz(tempo, lfoSyncRatioA));
+    } else {
+        lfo[0].setRate(getValue(LfoRateA));
+    }
     lfo[0].setAmount(getValue(LfoAmountA));
     lfo[0].process(frameCount);
-    
-    lfo[1].setRate(getValue(LfoRateB));
+
+    if (lfoSyncB) {
+        lfo[1].setRateHz(syncedLfoRateHz(tempo, lfoSyncRatioB));
+    } else {
+        lfo[1].setRate(getValue(LfoRateB));
+    }
     lfo[1].setAmount(getValue(LfoAmountB));
     lfo[1].process(frameCount);
     

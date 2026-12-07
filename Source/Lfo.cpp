@@ -110,7 +110,11 @@ void Lfo::setAmount(float amount) {
 }
 
 void Lfo::setRate(float rate) {
-    rateHz = ydaisy::valueMap(rate * rate * rate, 0.02f, 25.f);
+    setRateHz(ydaisy::valueMap(rate * rate * rate, 0.02f, 25.f));
+}
+
+void Lfo::setRateHz(float hz) {
+    rateHz = hz;
     osc.SetFreq(rateHz);
 }
 

@@ -29,7 +29,7 @@ LfoDestination##_name, \
 LfoRate##_name, \
 LfoAmount##_name
 
-class PolyAnalogDSP : public DSPKernel {
+class PolyAnalogDSP : public SyncedDSPKernel {
 public:
     enum Parameters {
         PlayMode,
@@ -65,6 +65,8 @@ public:
         AlwaysGlide,
         LfoRetriggerA,
         LfoRetriggerB,
+        LfoSyncA,
+        LfoSyncB,
         Retrigger,
 
         Count
@@ -78,6 +80,7 @@ public:
     virtual void init(int channelCount, double sampleRate) override;
     virtual void process(float** buf, int frameCount) override;
     virtual void processMIDI(MIDIMessageType messageType, int channel, int dataA, int dataB) override;
+    void onMidiStart() override;
 
     const char* getLfoDestName(int lfoIdx);
     const char* getLfoWaveformName(int lfoIdx);
@@ -87,6 +90,7 @@ public:
     const char* getHighPassName();
     const char* getAlwaysGlideName();
     const char* getLfoRetriggerName(int lfoIdx);
+    const char* getLfoSyncName(int lfoIdx);
     const char* getRetriggerName();
     
     void togglePlayMode();
@@ -97,6 +101,7 @@ public:
     void toggleHighPass();
     void toggleAlwaysGlide();
     void toggleLfoRetrigger(int lfoIndex);
+    void toggleLfoSync(int lfoIndex);
     void toggleRetrigger();
     
     void kill();
@@ -121,5 +126,14 @@ private:
     
     unsigned long timeStamp = 0;
     Limiter limiter;
+
+    /** LFO period in bars (4/4); knob indexes this list when tempo sync is on. */
+    const vector<double> syncLfoRatioList = {4., 2., 1., 0.5, 0.25, 1. / 12., 0.125, 0.0625};
+    double lfoSyncRatioA = 1.0;
+    double lfoSyncRatioB = 1.0;
+    bool lfoSyncA = false;
+    bool lfoSyncB = false;
+
+    float syncedLfoRateHz(double tempo, double periodBars) const;
 
 };

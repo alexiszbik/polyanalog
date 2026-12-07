@@ -24,7 +24,7 @@ PolyAnalogDSP::Decay##_name, \
 PolyAnalogDSP::Sustain##_name, \
 PolyAnalogDSP::Release##_name
 
-class PolyAnalogCore : public ModuleCore {
+class PolyAnalogCore : public SyncedModuleCore {
 public:
     using WillNeedToResetScreenHandler = void (*)();
 
@@ -112,7 +112,7 @@ private:
         PolyAnalogDSP::LfoRateA
     };
     
-    static const int intParameterCount = 12;
+    static const int intParameterCount = 14;
     int intParameterMap[intParameterCount] = {
         PolyAnalogDSP::PlayMode,
         PolyAnalogDSP::LfoTypeA,
@@ -121,6 +121,8 @@ private:
         PolyAnalogDSP::LfoDestinationB,
         PolyAnalogDSP::LfoRetriggerA,
         PolyAnalogDSP::LfoRetriggerB,
+        PolyAnalogDSP::LfoSyncA,
+        PolyAnalogDSP::LfoSyncB,
         PolyAnalogDSP::GlobalOctave,
         PolyAnalogDSP::Keyboard,
         PolyAnalogDSP::HighPass,
